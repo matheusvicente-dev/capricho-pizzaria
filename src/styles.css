@@ -1,0 +1,649 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-flame: var(--flame);
+  --color-magenta: var(--magenta);
+
+  --font-display: "Merriweather", ui-serif, Georgia, serif;
+  --font-script: "Lobster", cursive;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Wine/Burgundy background based on physical menu */
+  --background: oklch(0.35 0.18 20); /* Lighter red base */
+  --foreground: oklch(0.98 0.01 80); /* White/off-white text */
+
+  /* Slightly lighter wine for cards and overlays with transparency */
+  --card: oklch(0.28 0.12 20 / 0.85);
+  --card-foreground: oklch(0.98 0.01 80);
+  --popover: oklch(0.28 0.12 20 / 0.95);
+  --popover-foreground: oklch(0.98 0.01 80);
+
+  /* Deep red primary */
+  --primary: oklch(0.3 0.15 20);
+  --primary-foreground: oklch(0.98 0.01 80);
+
+  /* Secondary surfaces */
+  --secondary: oklch(0.25 0.12 20);
+  --secondary-foreground: oklch(0.98 0.01 80);
+
+  --muted: oklch(0.25 0.1 20);
+  --muted-foreground: oklch(0.85 0.03 50); /* Softer white/pinkish */
+
+  /* The signature bright yellow/gold from the menu banners */
+  --accent: oklch(0.88 0.18 90);
+  --accent-foreground: oklch(0.25 0.12 20); /* Dark text on yellow */
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0.01 80);
+
+  --border: oklch(0.35 0.14 20);
+  --input: oklch(0.32 0.12 20);
+  --ring: oklch(0.85 0.18 90); /* Yellow ring */
+
+  --gold: oklch(0.85 0.18 90);
+  --flame: oklch(0.65 0.22 35);
+  --magenta: oklch(0.62 0.24 355);
+
+  --gradient-brand: linear-gradient(
+    135deg,
+    oklch(0.85 0.18 90),
+    oklch(0.9 0.15 85),
+    oklch(0.85 0.2 75)
+  );
+  --gradient-heat: radial-gradient(ellipse at top, oklch(0.4 0.18 20 / 0.6), transparent 60%);
+  --shadow-glow: 0 20px 60px -20px oklch(0.4 0.18 20 / 0.6);
+  --shadow-gold: none;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #8c191c; /* Lighter Deep Red base */
+    background-image: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      #a11d21 0deg 10deg,
+      #8c191c 10deg 20deg
+    );
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-up,
+  .animate-fade-in,
+  .animate-pulse-ring,
+  .animate-spin-slow,
+  .animate-shimmer,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+@utility text-gradient-brand {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility ring-brand {
+  background: var(--gradient-brand);
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--gold) 15%, transparent);
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.6 0.2 145 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 20px oklch(0.6 0.2 145 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.6 0.2 145 / 0);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@utility animate-float-up {
+  animation: float-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@utility animate-fade-in {
+  animation: fade-in 1.2s ease-out both;
+}
+@utility animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
+}
+@utility animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+@utility animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ============================================================================
+   ADMIN THEME: TOKENS E SUPERFÍCIES (ESCURO CALMO + TEMA CLARO)
+   ============================================================================ */
+.admin-shell {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.admin-dark {
+  color-scheme: dark;
+  background-color: #0b0c10 !important;
+  color: #f4f4f6 !important;
+}
+
+.admin-dark.bg-gray-900,
+.admin-dark .bg-gray-900 {
+  background-color: #101218 !important;
+}
+
+.admin-dark .bg-gray-950 {
+  background-color: #141720 !important;
+}
+
+.admin-dark .bg-gray-900\/90,
+.admin-dark .bg-gray-950\/90 {
+  background-color: rgba(20, 23, 32, 0.94) !important;
+}
+
+.admin-dark .bg-gray-950\/80,
+.admin-dark .bg-gray-950\/70,
+.admin-dark .bg-gray-950\/60,
+.admin-dark .bg-gray-950\/50 {
+  background-color: rgba(20, 23, 32, 0.85) !important;
+}
+
+.admin-dark .bg-gray-900\/60,
+.admin-dark .bg-gray-900\/50,
+.admin-dark .bg-gray-900\/40 {
+  background-color: #0e1015 !important;
+}
+
+.admin-dark .border-gray-800,
+.admin-dark .border-gray-800\/80,
+.admin-dark .border-gray-800\/60,
+.admin-dark .border-gray-800\/50 {
+  border-color: #222634 !important;
+}
+
+.admin-dark aside {
+  background-color: #0f1117 !important;
+  border-color: #222634 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell .animate-ping,
+  .admin-shell .animate-pulse {
+    animation: none !important;
+  }
+}
+
+.admin-light {
+  color-scheme: light;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.admin-light.bg-gray-900,
+.admin-light .bg-gray-900 {
+  background-color: #f8fafc !important;
+}
+
+.admin-light .bg-gray-950 {
+  background-color: #ffffff !important;
+}
+
+.admin-light .bg-gray-900\/60 {
+  background-color: #f8fafc !important;
+}
+
+.admin-light .bg-gray-900\/40 {
+  background-color: #f1f5f9 !important;
+}
+
+.admin-light .bg-gray-900\/50,
+.admin-light .bg-gray-900\/70,
+.admin-light .bg-gray-900\/80 {
+  background-color: #f1f5f9 !important;
+}
+
+/* Cards de pedidos no Kanban: brancos com destaque e sombra sutil */
+.admin-light .bg-gray-900\/90 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.06),
+    0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Colunas do Kanban: superfície cinza suave (estilo Linear / Trello) */
+.admin-light .bg-gray-950\/90 {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+.admin-light .bg-gray-950\/80,
+.admin-light .bg-gray-950\/70,
+.admin-light .bg-gray-950\/60,
+.admin-light .bg-gray-950\/50 {
+  background-color: #ffffff !important;
+}
+
+.admin-light .bg-gray-800 {
+  background-color: #e2e8f0 !important;
+}
+
+.admin-light .bg-gray-800\/80,
+.admin-light .bg-gray-800\/60 {
+  background-color: #f1f5f9 !important;
+}
+
+.admin-light .hover\:bg-gray-800:hover,
+.admin-light .hover\:bg-gray-700:hover {
+  background-color: #e2e8f0 !important;
+}
+
+.admin-light .hover\:bg-gray-900:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* Bordas em modo claro */
+.admin-light .border-gray-800,
+.admin-light .border-gray-800\/80,
+.admin-light .border-gray-800\/60,
+.admin-light .border-gray-800\/50,
+.admin-light .border-gray-800\/40,
+.admin-light .border-gray-700,
+.admin-light .border-gray-700\/60 {
+  border-color: #e2e8f0 !important;
+}
+
+.admin-light .hover\:border-gray-700:hover {
+  border-color: #cbd5e1 !important;
+}
+
+.admin-light .divide-gray-800 > :not([hidden]) ~ :not([hidden]),
+.admin-light .divide-gray-800\/80 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Tipografia e cores de texto em modo claro */
+.admin-light .text-white {
+  color: #0f172a !important;
+}
+
+.admin-light .text-gray-100,
+.admin-light .text-gray-200,
+.admin-light .text-gray-300 {
+  color: #334155 !important;
+}
+
+.admin-light .text-gray-400 {
+  color: #64748b !important;
+}
+
+.admin-light .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+.admin-light .placeholder-gray-500::placeholder,
+.admin-light .placeholder-gray-400::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Formulários: inputs, selects e textareas em modo claro */
+.admin-light input:not([type="checkbox"]):not([type="radio"]),
+.admin-light select,
+.admin-light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.admin-light input:focus,
+.admin-light select:focus,
+.admin-light textarea:focus {
+  border-color: #ef4444 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15) !important;
+}
+
+.admin-light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Exceções: botões coloridos de destaque continuam com texto branco */
+.admin-light button.bg-red-600,
+.admin-light button.bg-red-600 *,
+.admin-light .bg-red-600 .text-white,
+.admin-light button.bg-emerald-600,
+.admin-light button.bg-emerald-600 *,
+.admin-light .bg-emerald-600 .text-white,
+.admin-light .bg-green-500,
+.admin-light .bg-green-600 {
+  color: #ffffff !important;
+}
+
+.admin-light button.bg-red-600,
+.admin-light .bg-red-600 {
+  background-color: #ef4444 !important;
+}
+
+.admin-light button.bg-emerald-600,
+.admin-light .bg-emerald-600 {
+  background-color: #10b981 !important;
+}
+
+/* Cabeçalhos de tabela */
+.admin-light thead {
+  background-color: #f1f5f9 !important;
+}
+
+.admin-light thead th {
+  color: #475569 !important;
+}
+
+.admin-light tbody tr:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Badges e pílulas de status ajustadas para alto contraste em fundo claro */
+.admin-light .text-amber-400,
+.admin-light .text-amber-300 {
+  color: #b45309 !important;
+}
+.admin-light .bg-amber-500\/10,
+.admin-light .bg-amber-500\/15,
+.admin-light .bg-amber-500\/20,
+.admin-light .bg-amber-950\/20,
+.admin-light .bg-amber-950\/30 {
+  background-color: #fef3c7 !important;
+  border-color: #fde68a !important;
+}
+
+.admin-light .text-blue-400,
+.admin-light .text-blue-300 {
+  color: #1d4ed8 !important;
+}
+.admin-light .bg-blue-500\/10,
+.admin-light .bg-blue-500\/15,
+.admin-light .bg-blue-500\/20,
+.admin-light .bg-blue-950\/20,
+.admin-light .bg-blue-950\/30 {
+  background-color: #dbeafe !important;
+  border-color: #bfdbfe !important;
+}
+
+.admin-light .text-cyan-400,
+.admin-light .text-cyan-300,
+.admin-light .text-cyan-200 {
+  color: #0e7490 !important;
+}
+.admin-light .bg-cyan-500\/10,
+.admin-light .bg-cyan-500\/15,
+.admin-light .bg-cyan-500\/20,
+.admin-light .bg-cyan-950\/20,
+.admin-light .bg-cyan-950\/25,
+.admin-light .bg-cyan-950\/30 {
+  background-color: #cffafe !important;
+  border-color: #a5f3fc !important;
+}
+
+.admin-light .text-purple-400,
+.admin-light .text-purple-300 {
+  color: #7e22ce !important;
+}
+.admin-light .bg-purple-500\/10,
+.admin-light .bg-purple-500\/15,
+.admin-light .bg-purple-500\/20,
+.admin-light .bg-purple-950\/20,
+.admin-light .bg-purple-950\/30 {
+  background-color: #f3e8ff !important;
+  border-color: #e9d5ff !important;
+}
+
+.admin-light .text-emerald-400,
+.admin-light .text-green-400 {
+  color: #047857 !important;
+}
+.admin-light .bg-emerald-500\/10,
+.admin-light .bg-emerald-500\/15,
+.admin-light .bg-emerald-500\/20,
+.admin-light .bg-emerald-950\/20,
+.admin-light .bg-emerald-950\/30 {
+  background-color: #d1fae5 !important;
+  border-color: #a7f3d0 !important;
+}
+
+.admin-light .bg-red-600\/10,
+.admin-light .bg-red-500\/10,
+.admin-light .bg-red-500\/15,
+.admin-light .bg-red-500\/20,
+.admin-light .bg-red-950\/20 {
+  background-color: #fee2e2 !important;
+  border-color: #fecaca !important;
+}
+.admin-light .text-red-400 {
+  color: #dc2626 !important;
+}
+
+/* Modais e popups no tema claro */
+.admin-light .fixed .bg-gray-900 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Barra lateral em tema claro */
+.admin-light aside {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Preserva cores reais do palco de pré-visualização da loja mesmo quando o Admin está em Tema Claro */
+.admin-light .theme-preview-dark,
+.admin-light .theme-preview-dark .text-white {
+  color: #ffffff !important;
+}
+.admin-light .theme-preview-dark .text-gray-200,
+.admin-light .theme-preview-dark .text-gray-200\/90,
+.admin-light .theme-preview-dark .text-gray-300 {
+  color: #e2e8f0 !important;
+}
+.admin-light .theme-preview-dark .text-emerald-300 {
+  color: #6ee7b7 !important;
+}
+
+/* Sombras suaves para modo claro */
+.admin-light .shadow-xl {
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -4px rgba(0, 0, 0, 0.03) !important;
+}
+.admin-light .shadow-2xl {
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.07),
+    0 8px 10px -6px rgba(0, 0, 0, 0.03) !important;
+}
+.admin-light .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* ============================================================================
+   Estilos de Impressão Térmica de Comanda (58mm / 80mm)
+   ============================================================================ */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #thermal-receipt-printable,
+  #thermal-receipt-printable * {
+    visibility: visible !important;
+    color: #000000 !important;
+  }
+
+  #thermal-receipt-printable {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: var(--receipt-width, 76mm) !important;
+    max-width: var(--receipt-width, 76mm) !important;
+    margin: 0 !important;
+    padding: 3mm 2mm !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Oculta barras de scroll nativas feias no Windows/Chrome/Firefox mantendo navegação */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.capricho-card-elevated {
+  box-shadow:
+    0 1px 0 rgba(255, 248, 222, 0.08) inset,
+    0 14px 36px -12px rgba(0, 0, 0, 0.45);
+}

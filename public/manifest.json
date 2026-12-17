@@ -1,0 +1,57 @@
+{
+  "id": "/",
+  "scope": "/",
+  "name": "Capricho Pizzaria — Cardápio & Pedidos",
+  "short_name": "Capricho",
+  "description": "Massa artesanal, forno a lenha e pedidos online com entrega rápida na Capricho Pizzaria.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#8c191c",
+  "theme_color": "#8c191c",
+  "categories": ["food", "shopping"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver Cardápio",
+      "short_name": "Cardápio",
+      "url": "/#cardapio-completo"
+    },
+    {
+      "name": "Meu Carrinho",
+      "short_name": "Carrinho",
+      "url": "/carrinho"
+    },
+    {
+      "name": "Painel de Pedidos",
+      "short_name": "Pedidos",
+      "url": "/admin/pedidos"
+    }
+  ]
+}
